@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="620.0" prefWidth="1050.0"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.sqlexamen.HelloController">
+
+    <!-- PANEL IZQUIERDO: FORMULARIO -->
+    <left>
+        <VBox spacing="8" prefWidth="330.0" style="-fx-padding: 15;">
+            <Label text="Gestión de Prendas - UrbanDrop"/>
+            <Separator/>
+
+            <GridPane hgap="8" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="40"/>
+                    <ColumnConstraints percentWidth="60"/>
+                </columnConstraints>
+
+                <Label text="Tipo Prenda:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbTipoPrenda" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Código:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="STR-0006" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Modelo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtModelo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Proveedor:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbProveedor" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Talla Origen:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbTallaOrigen" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Precio Base:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPrecioBase" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Estado:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+
+            <!-- CAMPOS PRENDA SUPERIOR -->
+            <VBox fx:id="boxSuperior" spacing="8">
+                <GridPane hgap="8" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="40"/>
+                        <ColumnConstraints percentWidth="60"/>
+                    </columnConstraints>
+                    <Label text="Ancho Pecho:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtAnchoPecho" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Tipo Corte:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbTipoCorte" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+
+            <!-- CAMPOS PRENDA INFERIOR -->
+            <VBox fx:id="boxInferior" spacing="8" managed="false" visible="false">
+                <GridPane hgap="8" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="40"/>
+                        <ColumnConstraints percentWidth="60"/>
+                    </columnConstraints>
+                    <Label text="Cintura (cm):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCintura" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Largo Pierna:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtLargoPierna" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+
+            <Separator/>
+
+            <!-- BOTONES BÁSICOS -->
+            <HBox spacing="8">
+                <Button text="Registrar" onAction="#onRegistrarPrenda" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button text="Actualizar" onAction="#onActualizarPrenda" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <HBox spacing="8">
+                <Button text="Eliminar" onAction="#onEliminarPrenda" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button text="Limpiar" onAction="#onLimpiarFormulario" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- PANEL CENTRAL: BUSCADOR Y TABLA -->
+    <center>
+        <VBox spacing="10" style="-fx-padding: 15;">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtBuscar" promptText="Código, modelo o estado..." HBox.hgrow="ALWAYS"/>
+                <Button text="Refrescar" onAction="#onRefrescarTodo"/>
+            </HBox>
+
+            <TableView fx:id="tblPrendas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="75"/>
+                    <TableColumn fx:id="colModelo" text="Modelo" prefWidth="160"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+                    <TableColumn fx:id="colProveedor" text="Proveedor" prefWidth="130"/>
+                    <TableColumn fx:id="colTallaOrigen" text="Origen" prefWidth="55"/>
+                    <TableColumn fx:id="colTallaChile" text="Talla CL" prefWidth="65"/>
+                    <TableColumn fx:id="colPrecioBase" text="Base" prefWidth="70"/>
+                    <TableColumn fx:id="colPrecioFinal" text="Final" prefWidth="75"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="130"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="lblResumen" text="Total prendas: 0"/>
+        </VBox>
+    </center>
+</BorderPane>
